@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cantinho Feliz Pet Shop</title>
+    <link rel="stylesheet" href="estilo-petshop.css">
+</head>
+<body>
+
+    <header class="container header-flex">
+        <h1 class="logo">Cantinho Feliz 🐾</h1>
+        
+        <button class="hamburger" id="hamburger-btn" aria-label="Abrir Menu">
+            &#9776; 
+        </button>
+        
+        <nav id="main-nav">
+            <ul class="nav-list">
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#calculadora">Calcular Banho</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="servicos" class="secao">
+        <h2>Nossos Cuidados Especiais</h2>
+        <div class="cards-servicos">
+            <div class="card">
+                <h3>🛁 Banho & Tosa</h3>
+                <p>Higiene e estética para seu pet.</p>
+            </div>
+            <div class="card">
+                <h3>🩺 Clínica Veterinária</h3>
+                <p>Saúde e bem-estar garantidos.</p>
+            </div>
+            <div class="card">
+                <h3>🐶 Hotelzinho</h3>
+                <p>Hospedagem segura e carinhosa.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="calculadora" class="secao calculadora-banho">
+        <h2>💰 Calcule o Preço do Banho</h2>
+        
+        <label for="pet-tipo">Selecione o Tipo de Pet:</label>
+        <select id="pet-tipo">
+            <option value="cachorro">Cachorro</option>
+            <option value="gato">Gato</option>
+        </select>
+
+        <label for="pet-porte">Selecione o Porte:</label>
+        <select id="pet-porte">
+            <option value="pequeno">Pequeno</option>
+            <option value="medio">Médio</option>
+            <option value="grande">Grande</option>
+        </select>
+        
+        <button onclick="calcularPreco()">Ver Preço</button>
+        
+        <div id="resultado-preco">
+            O preço aparecerá aqui.
+        </div>
+    </section>
+
+    <section id="contato" class="secao">
+        <h2>Entre em Contato</h2>
+        <p>Ligue para agendar seu horário:</p>
+        <a href="tel:99999999" class="telefone">(99) 99999-9999</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Cantinho Feliz Pet Shop.</p>
+    </footer>
+
+    <script src="script-petshop.js"></script> 
+</body>
+</html>
