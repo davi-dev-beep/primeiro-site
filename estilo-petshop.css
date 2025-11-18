@@ -1,0 +1,289 @@
+/* Paleta de Cores */
+/* 1. Reset Básico e Box Model */
+* {
+    /* Garante que padding e borda não causem rolagem horizontal */
+    box-sizing: border-box; 
+    margin: 0;
+    padding: 0;
+}
+
+/* 2. Container centralizado e flexível (Ocupa 90% da tela) */
+.container {
+    width: 90%; 
+    max-width: 1100px; /* Limite a largura máxima para desktops */
+    margin: 0 auto; /* Centraliza o container */
+}
+
+/* 3. Estilos Mobile Padrão */
+/* O cabeçalho no celular fica em coluna (logo em cima, links embaixo) */
+.header-flex {
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    gap: 10px;
+}
+
+/* Os serviços e a galeria no celular ficam empilhados */
+.grid-servicos,
+.galeria-grid {
+    display: flex;
+    flex-direction: column; /* Força o empilhamento vertical (1 coluna) */
+    gap: 20px;
+}
+:root {
+    --cor-primaria: #ff6f00; /* Laranja */
+    --cor-secundaria: #4caf50; /* Verde */
+    --cor-fundo: #fffbe6; /* Amarelo muito claro */
+    --cor-texto: #333;
+}
+
+/* Estilo Básico */
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Cabeçalho e Navegação */
+header {
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    color: var(--cor-primaria);
+    margin: 0;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    padding: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--cor-texto);
+    margin-left: 20px;
+}
+
+/* Seções Gerais */
+.secao {
+    padding: 50px 20px;
+    text-align: center;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.secao h2 {
+    color: var(--cor-primaria);
+    margin-bottom: 30px;
+}
+
+/* Cards de Serviços */
+.cards-servicos {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    width: 250px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.card h3 {
+    color: var(--cor-secundaria);
+}
+
+/* Calculadora (Seção JS) */
+.calculadora-banho {
+    background-color: #f0f0f0;
+    border-radius: 10px;
+    padding: 40px;
+    margin-top: 30px;
+}
+
+.calculadora-banho label,
+.calculadora-banho select,
+.calculadora-banho button {
+    display: block;
+    margin: 10px auto;
+    width: 80%;
+    max-width: 300px;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.calculadora-banho button {
+    background-color: var(--cor-secundaria);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    margin-top: 20px;
+    transition: background-color 0.3s;
+}
+
+.calculadora-banho button:hover {
+    background-color: #388e3c;
+}
+
+#resultado-preco {
+    margin-top: 25px;
+    font-size: 1.5em;
+    color: var(--cor-primaria);
+    font-weight: bold;
+}
+
+/* Rodapé */
+footer {
+    background-color: var(--cor-secundaria);
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    margin-top: 50px;
+}
+/* --- MEDIA QUERY: DESKTOP (Aplicar SOMENTE em telas maiores que 768px) --- */
+@media (min-width: 768px) {
+
+    /* CABEÇALHO: Alinha os itens na horizontal */
+    .header-flex {
+        flex-direction: row; /* Muda para linha */
+        justify-content: space-between; /* Espaço entre logo e nav */
+    }
+
+    /* SERVIÇOS: Layout de 3 colunas */
+    .grid-servicos {
+        display: grid;
+        /* Cria 3 colunas de tamanho igual (1 fração cada) */
+        grid-template-columns: repeat(3, 1fr); 
+        gap: 30px;
+    }
+
+    /* GALERIA: Layout de 3 colunas */
+    .galeria-grid {
+        display: grid;
+        /* Cria 3 colunas de tamanho igual (1 fração cada) */
+        grid-template-columns: repeat(3, 1fr); 
+        gap: 30px;
+    }
+    
+    /* CALCULADORA: Otimiza o formulário */
+    .form-calculadora {
+        max-width: 600px; /* Aumenta a largura em desktop */
+    }
+}
+/* BOTÃO HAMBURGER: Visível no mobile */
+.hamburger {
+    display: block; /* Visível por padrão no mobile */
+    background: none;
+    border: none;
+    color: var(--cor-primaria);
+    font-size: 2em;
+    cursor: pointer;
+    order: 2; /* Garante que fique ao lado do logo no header-flex */
+}
+
+/* NAVEGAÇÃO: Escondida por padrão no mobile */
+#main-nav {
+    display: none; /* Esconde todo o menu no mobile */
+    width: 100%; /* Ocupa toda a largura da tela */
+    order: 3; /* Fica abaixo do logo/botão no header-flex */
+}
+
+/* Quando o menu está ATIVO (via JavaScript) */
+#main-nav.active {
+    display: block; /* Mostra o menu */
+    text-align: center;
+}
+
+.nav-list {
+    /* No mobile, os links ficam empilhados */
+    flex-direction: column;
+    padding: 10px 0;
+    background-color: #fffbe6; /* Fundo leve para destaque */
+    border-radius: 5px;
+}
+/* BOTÃO HAMBURGER: Visível no mobile */
+.hamburger {
+    display: block; /* Visível por padrão no mobile */
+    background: none;
+    border: none;
+    color: var(--cor-primaria);
+    font-size: 2em;
+    cursor: pointer;
+    order: 2; /* Garante que fique ao lado do logo no header-flex */
+}
+
+/* NAVEGAÇÃO: Escondida por padrão no mobile */
+#main-nav {
+    display: none; /* Esconde todo o menu no mobile */
+    width: 100%; /* Ocupa toda a largura da tela */
+    order: 3; /* Fica abaixo do logo/botão no header-flex */
+}
+
+/* Quando o menu está ATIVO (via JavaScript) */
+#main-nav.active {
+    display: block; /* Mostra o menu */
+    text-align: center;
+}
+
+.nav-list {
+    /* No mobile, os links ficam empilhados */
+    flex-direction: column;
+    padding: 10px 0;
+    background-color: #fffbe6; /* Fundo leve para destaque */
+    border-radius: 5px;
+}
+@media (min-width: 768px) {
+
+    /* HAMBURGER: Oculto no desktop */
+    .hamburger {
+        display: none;
+    }
+
+    /* NAVEGAÇÃO: Visível no desktop */
+    #main-nav {
+        display: block !important; /* Sobrescreve o display: none do mobile */
+        width: auto;
+        order: 3;
+    }
+    
+    /* Links voltam a ficar lado a lado no desktop */
+    .nav-list {
+        flex-direction: row;
+        background: none;
+    }
+    
+    /* CABEÇALHO: Ajuste o alinhamento */
+    .header-flex {
+        flex-direction: row; 
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    /* Adicione estas classes ao CSS do seu header-flex para o alinhamento ficar perfeito */
+    .logo {
+        order: 1; 
+    }
+    
+    .nav-list {
+        order: 3;
+    }
+    /* FIM do ajuste de cabeçalho */
+    
+    /* ... (resto do seu CSS de desktop) ... */
+}
